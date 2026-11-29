@@ -1,0 +1,49 @@
+{
+  "name": "dsh-phone-buddy",
+  "version": "1.0.0",
+  "description": "Android device control + banter knowledge base for DeepSeek Harness: MCP tools for screenshot, tap, swipe, CJK text injection, and a retrieval layer for persona/playbook knowledge. 安卓设备控制与话术知识库：截图、点击、滑动、中文注入的 MCP 工具，外加人格卡/战法库检索。",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.mjs",
+    "cordis.patch.yml",
+    "server.mjs",
+    "install.ps1",
+    "scripts/postinstall.mjs",
+    "knowledge/*.md",
+    "knowledge/personas/TEMPLATE.md",
+    "README.md",
+    "README.zh-CN.md",
+    "INSTALL.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "cordis",
+    "mcp",
+    "android",
+    "adb",
+    "automation",
+    "emulator"
+  ],
+  "license": "MIT",
+  "author": "unknown",
+  "engines": {
+    "dsh": ">=0.2.0"
+  },
+  "scripts": {
+    "postinstall": "node scripts/postinstall.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

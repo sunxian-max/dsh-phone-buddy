@@ -1,0 +1,7 @@
+# Keep line endings stable across Windows and POSIX checkouts.
+* text=auto eol=lf
+
+# PowerShell scripts are CRLF-only in practice; forcing LF breaks them on
+# Windows PowerShell 5.1 when the file is launched from a network path.
+*.ps1 text eol=crlf
+*.bat text eol=crlf

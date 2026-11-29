@@ -1,0 +1,39 @@
+# dsh-phone-buddy — bundle patch
+#
+# Inserts one `@deepseek-ai/dsh-mcp-client` row that launches server.mjs
+# (mirrored to <DSH_HOME>/plugins/phone-buddy/ by scripts/postinstall.mjs).
+#
+# PORTABLE BY CONSTRUCTION:
+#   * `command` is the running Node executable (`process.execPath`), so no PATH
+#     lookup and no OS-level shim resolution is needed.
+#   * The runtime file is located from DSH_HOME at boot; nothing machine-specific
+#     appears in this file.
+#   * FORWARD SLASHES ONLY inside the JS string literal. A single-quoted YAML
+#     scalar keeps backslashes literal and JavaScript then eats them: '\plugins'
+#     is the BEL control character, '\bin' is a backspace, and the path is
+#     silently destroyed.
+#   * `path` and `require` are not in scope for a `!!js` expression (ctx is the
+#     loader scope), hence plain string concatenation.
+#   * No DSH_HOME (undefined/absent/empty) falls back to the same rule the
+#     postinstall script uses — <home>/.dsh — and that home fallback mirrors
+#     Node's own os.homedir(): USERPROFILE, then HOMEDRIVE+HOMEPATH (the shape a
+#     service account gets), then HOME.
+#
+# One row may use serverName: phone in a profile. To pin a different launch
+# command on a machine, override `mcp-phone` from the profile's own
+# cordis.patch.yml (id-targeted config override).
+
+- insert:
+    - id: mcp-phone
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: phone
+        transport: stdio
+        command: !!js process.execPath
+        args:
+          - !!js "(process.env.DSH_HOME && process.env.DSH_HOME.trim() !== '' ? process.env.DSH_HOME : (process.env.USERPROFILE || ((process.env.HOMEDRIVE || '') + (process.env.HOMEPATH || '')) || process.env.HOME || '') + '/.dsh') + '/plugins/phone-buddy/server.mjs'"
+        env:
+          # Only meaningful when the harness itself runs on Electron; harmless
+          # for a plain Node host.
+          ELECTRON_RUN_AS_NODE: '1'
+        failOnStartupError: false

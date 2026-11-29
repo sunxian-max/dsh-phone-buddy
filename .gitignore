@@ -1,0 +1,14 @@
+# Real persona cards contain live account data (account id, alliance, kingdom,
+# rival lists). They stay local and are never published.
+knowledge/personas/*.md
+!knowledge/personas/TEMPLATE.md
+
+# Runtime leftovers
+node_modules/
+*.log
+screenshots/
+*.png
+
+# OS noise
+Thumbs.db
+.DS_Store
