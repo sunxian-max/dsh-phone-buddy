@@ -1,5 +1,7 @@
 # dsh-phone-buddy
 
+**English** | [简体中文](README.zh-CN.md)
+
 Android device control and a banter knowledge base for DeepSeek Harness, exposed as **14 MCP tools**.
 
 Control a physical device or an emulator from the agent: screenshot, tap, swipe, long-press, key events, CJK text injection, and a one-shot "type → send → verify" flow. Alongside it sits a retrieval layer over four markdown knowledge files (persona card, playbook, principle notes, formula drills).
