@@ -1,0 +1,31 @@
+{
+  "name": "dsh-phone-buddy",
+  "title": "{{USER}}/dsh-phone-buddy",
+  "description": {
+    "en": "Android device control (physical device or emulator) plus a banter knowledge base, as 14 MCP tools: screenshot, tap, swipe, CJK text injection, and a type-send-verify flow that returns a screenshot because blocked messages get silently rewritten.",
+    "zh": "安卓设备控制（真机或模拟器）加话术知识库，共 14 个 MCP 工具：截图、点击、滑动、中文注入，以及「打字-发送-截图校验」一步流程——被拦截的消息会被平台静默改写，所以校验必须看图。"
+  },
+  "homepage": "https://github.com/{{USER}}/{{REPO}}",
+  "repository": {
+    "url": "https://github.com/{{USER}}/{{REPO}}"
+  },
+  "metadata": {
+    "category": "tools",
+    "keywords": ["android", "adb", "automation", "emulator", "mcp"],
+    "labels": [],
+    "sortKeys": {}
+  },
+  "versions": [
+    {
+      "version": "{{VERSION}}",
+      "publishTimestamp": {{TIMESTAMP}},
+      "source": {
+        "type": "git",
+        "commit": "{{COMMIT}}"
+      },
+      "engines": {
+        "dsh": ">=0.2.0"
+      }
+    }
+  ]
+}
