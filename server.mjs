@@ -245,6 +245,7 @@ const KB_FILES = {
   drill: 'formula_drill.md',         // 公式推演表：真实台词 → 生成
   memes: 'memes_lexicon.md',         // 网络梗与黑话：可用/慎用/禁用 + 改写
   runbook: 'MODEL_AGNOSTIC_RUNBOOK.md', // 模型无关执行手册：决策树 + 生成器 + 自检
+  roster: 'CONTACT_ROSTER.md',       // 人物档案：谁是谁、哪边的、怎么打
 }
 const PERSONA_DIR = join(KB_DIR, 'personas')
 
