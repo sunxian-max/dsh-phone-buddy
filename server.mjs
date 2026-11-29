@@ -246,6 +246,7 @@ const KB_FILES = {
   memes: 'memes_lexicon.md',         // 网络梗与黑话：可用/慎用/禁用 + 改写
   runbook: 'MODEL_AGNOSTIC_RUNBOOK.md', // 模型无关执行手册：决策树 + 生成器 + 自检
   roster: 'CONTACT_ROSTER.md',       // 人物档案：谁是谁、哪边的、怎么打
+  mechanics: 'GAME_MECHANICS.md',    // 玩法/时间观/表情系统：坐标与清单
 }
 const PERSONA_DIR = join(KB_DIR, 'personas')
 
