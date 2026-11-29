@@ -12,3 +12,6 @@ screenshots/
 # OS noise
 Thumbs.db
 .DS_Store
+
+# Generated locally by scripts/publish.ps1
+catalog-entry.json
