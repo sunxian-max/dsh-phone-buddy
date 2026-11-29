@@ -155,7 +155,51 @@
 
 ---
 
-## 四、更新记录
+## 四、输入法配置（重要，2026-11-29 修复）
+
+### 4.1 问题症状
+
+点聊天输入框时会弹出「选择输入法」对话框，挡住操作，需要按返回键关掉再点发送。
+
+### 4.2 根本原因
+
+游戏跑在**分身（user 900）**里，而 ADBKeyboard **只装在主用户（user 0）**。
+
+- `adb shell ime list -s` 能看到 ADBKeyboard（那是 user 0 的）
+- 但 `ime set --user 900 ...` 报错 `Unknown input method`
+- user 900 的默认输入法一直是搜狗
+- 中文注入能成功，是因为 ADBKeyboard 走**广播**（`ADB_INPUT_B64`），不需要设为默认
+
+### 4.3 修复步骤
+
+```bash
+# 1. 从主用户拉出 APK
+adb shell pm path com.android.adbkeyboard
+adb pull /data/app/.../base.apk adbkb.apk
+
+# 2. 装进分身
+adb install --user 900 adbkb.apk
+
+# 3. 启用并设为默认（分身上）
+adb shell ime enable --user 900 com.android.adbkeyboard/.AdbIME
+adb shell ime set --user 900 com.android.adbkeyboard/.AdbIME
+
+# 4. 验证
+adb shell settings --user 900 get secure default_input_method
+# 应返回 com.android.adbkeyboard/.AdbIME
+```
+
+修复后不再弹选择器。
+
+### 4.4 通用教训
+
+任何「设置不生效」的安卓问题，先确认**应用跑在哪个 user**。
+分身/工作资料/多开环境的 user id 通常从 10 或 900 开始，与主用户完全隔离。
+`settings`、`ime`、`pm` 都支持 `--user <id>`，不加就只作用于当前用户。
+
+---
+
+## 五、更新记录
 
 | 日期 | 变更 |
 |---|---|
